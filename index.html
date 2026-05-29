@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chanchal Das — Business Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0f1218;
+    --bg3: #151921;
+    --card: #131820;
+    --border: rgba(255,255,255,0.07);
+    --accent: #4fd1c5;
+    --accent2: #38b2ac;
+    --gold: #e6b84a;
+    --text: #e2e8f0;
+    --text-muted: #718096;
+    --text-dim: #4a5568;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,209,197,0.06) 0%, transparent 70%);
+    top: 50%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-grid-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    right: 38%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  .btn-primary {
+    padding: 0.75rem 1.8rem;
+    background: var(--accent);
+    color: #0a0c10;
+    border: none;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(79,209,197,0.25);
+  }
+
+  .btn-secondary {
+    padding: 0.75rem 1.8rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* HERO RIGHT - STATS */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+
+  .stat-item {
+    background: var(--card);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+
+  .stat-item:hover { background: var(--bg3); }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION */
+  section {
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.8rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(79,209,197,0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  }
+
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-icon {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.65rem;
+    background: rgba(79,209,197,0.08);
+    color: var(--accent);
+    border-radius: 3px;
+    border: 1px solid rgba(79,209,197,0.15);
+  }
+
+  .tag.neutral {
+    background: rgba(255,255,255,0.04);
+    color: var(--text-muted);
+    border-color: var(--border);
+  }
+
+  /* PROJECTS */
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(79,209,197,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .project-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    background: rgba(230,184,74,0.08);
+    border: 1px solid rgba(230,184,74,0.2);
+    padding: 0.25rem 0.7rem;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .project-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .project-bullets {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-bullets li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    padding: 0.4rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .project-bullets li:last-child { border-bottom: none; }
+
+  .project-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .project-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(79,209,197,0.2);
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+
+  .project-link:hover {
+    background: rgba(79,209,197,0.08);
+    transform: translateX(2px);
+  }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.5s forwards;
+  }
+
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+  .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+  .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.35rem;
+    top: 0.4rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .timeline-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-role {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+  }
+
+  .timeline-bullets li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    padding: 0.3rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .timeline-bullets li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+
+  /* CERTIFICATION */
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    transition: all 0.25s;
+    margin-bottom: 1rem;
+  }
+
+  .cert-card:hover {
+    border-color: rgba(230,184,74,0.3);
+    transform: translateY(-2px);
+  }
+
+  .cert-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .cert-org {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .cert-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+
+  /* CONTACT */
+  .contact-strip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(79,209,197,0.04) 0%, transparent 70%);
+  }
+
+  .contact-strip h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-strip p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+    border-color: rgba(79,209,197,0.3);
+    background: rgba(79,209,197,0.05);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+  }
+
+  /* FULL-WIDTH WRAPPERS */
+  .full-width-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-grid-line { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .timeline { padding-left: 1.5rem; }
+    .cert-card { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Chanchal Das</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certification">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-grid-line"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">Business Analyst · Healthcare IT</div>
+      <h1>Turning <em>data</em> into decisions that matter.</h1>
+      <p class="hero-desc">
+        5 years delivering Healthcare IT implementations across the U.S., Africa & India. Now combining that operational depth with Business Analytics & Generative AI to drive smarter, faster decisions.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="mailto:chanchal24das@gmail.com" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">HIS/HIMS Implementations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Global Markets</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="full-width-section">
+<section id="skills">
+  <div class="section-label">What I bring</div>
+  <h2>Core Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <h3>Data Analysis</h3>
+      <div class="skill-tags">
+        <span class="tag">EDA</span>
+        <span class="tag">Hypothesis Testing</span>
+        <span class="tag">Regression</span>
+        <span class="tag">A/B Testing</span>
+        <span class="tag">Descriptive Analytics</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">💻</div>
+      <h3>Programming & Querying</h3>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">SQL</span>
+        <span class="tag">ETL</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📈</div>
+      <h3>Visualization & BI</h3>
+      <div class="skill-tags">
+        <span class="tag">Tableau</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Excel</span>
+        <span class="tag">KPI Dashboards</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🏥</div>
+      <h3>Healthcare IT</h3>
+      <div class="skill-tags">
+        <span class="tag">HIS/HIMS</span>
+        <span class="tag">EHR Systems</span>
+        <span class="tag">Workflow Analysis</span>
+        <span class="tag">UAT</span>
+        <span class="tag">Go-Live</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🗄️</div>
+      <h3>Data Engineering</h3>
+      <div class="skill-tags">
+        <span class="tag">Star Schema</span>
+        <span class="tag">Data Warehousing</span>
+        <span class="tag">ERD</span>
+        <span class="tag">Data Modeling</span>
+        <span class="tag">Normalization</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤝</div>
+      <h3>Business & Stakeholders</h3>
+      <div class="skill-tags">
+        <span class="tag neutral">Requirements Gathering</span>
+        <span class="tag neutral">Stakeholder Management</span>
+        <span class="tag neutral">Client Relations</span>
+        <span class="tag neutral">Salesforce</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected Work</div>
+  <h2>Projects</h2>
+
+  <!-- Project 1 -->
+  <div class="project-card reveal">
+    <div class="project-header">
+      <div>
+        <div class="project-badge">⭐ BITS Capstone</div>
+        <h3>Checkout Experiment & Growth Analytics System</h3>
+      </div>
+      <div class="project-tech">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">A/B Testing</span>
+        <span class="tag">ETL</span>
+        <span class="tag">Statistical Analysis</span>
+      </div>
+    </div>
+    <ul class="project-bullets">
+      <li>Built an ETL pipeline across 7 raw datasets (9,000+ sessions, 707 orders) — handled deduplication, missing value imputation, outlier capping at 99th percentile, and log transformation to produce analysis-ready fact and dimension tables.</li>
+      <li>Conducted rigorous A/B test analysis using two-proportion z-test and Mann-Whitney U test; recommended against Variant B rollout despite an 18.7% conversion lift, as RPES was 19% lower (₹885 vs ₹717) due to a 31.7% AOV collapse — preventing an estimated ₹1.36 lakh monthly revenue loss.</li>
+      <li>Identified 71.7% funnel drop-off at Add-to-Cart and 29.3% payment failure rate across 1,000 checkout attempts; delivered MoSCoW-prioritised recommendations projecting 15–25% conversion uplift through targeted UX and payment flow fixes.</li>
+      <li>Performed heterogeneous treatment effect (HTE) analysis revealing Search channel (+48.6% lift) and New Users (+34.5% lift) as highest-potential segments for targeted follow-up experiments.</li>
+    </ul>
+    <div class="project-links">
+      <a href="https://drive.google.com/drive/folders/1UDNmMndbp0jj5CDp4hFMzV2NvxHQpmUP?usp=drive_link" class="project-link" target="_blank">↗ Full Report</a>
+    </div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project-card reveal">
+    <div class="project-header">
+      <div>
+        <h3>FlexiMart Retail Data Architecture</h3>
+      </div>
+      <div class="project-tech">
+        <span class="tag">SQL</span>
+        <span class="tag">Data Warehousing</span>
+        <span class="tag">Star Schema</span>
+        <span class="tag">ERD</span>
+      </div>
+    </div>
+    <ul class="project-bullets">
+      <li>Designed an end-to-end retail data warehouse for a multi-category e-commerce brand, including Entity-Relationship Diagrams and a star schema with fact and dimension tables spanning sales, customers, products, and inventory.</li>
+      <li>Modelled business requirements into a scalable analytics layer supporting cross-dimensional queries across regions, categories, and time periods to enable BI reporting and executive decision-making.</li>
+    </ul>
+    <div class="project-links">
+      <a href="https://github.com/chanchal24das-spec/bitsom_ba_2507514-fleximart-data-architecture" class="project-link" target="_blank">↗ GitHub</a>
+    </div>
+  </div>
+
+  <!-- Project 3 -->
+  <div class="project-card reveal">
+    <div class="project-header">
+      <div>
+        <h3>Sales Analytics System</h3>
+      </div>
+      <div class="project-tech">
+        <span class="tag">SQL</span>
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Data Visualization</span>
+      </div>
+    </div>
+    <ul class="project-bullets">
+      <li>Built an end-to-end sales analytics pipeline using SQL and Python (Pandas) to clean, transform, and analyze transactional data — surfacing regional performance trends, category-wise revenue patterns, and customer behavior insights.</li>
+      <li>Tracked KPIs including revenue, order volume, and growth rate through visual dashboards; applied EDA to identify top-performing segments and flag underperforming categories for data-driven prioritization decisions.</li>
+    </ul>
+    <div class="project-links">
+      <a href="https://github.com/chanchal24das-spec/sales-analytics-system" class="project-link" target="_blank">↗ GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div class="full-width-section">
+<section id="experience">
+  <div class="section-label">Career Journey</div>
+  <h2>Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <div>
+          <div class="timeline-role">Business & Implementation Analyst</div>
+          <div class="timeline-company">Rayden Interactive · Phreesia — Remote</div>
+        </div>
+        <div class="timeline-period">Oct 2023 – Mar 2024</div>
+      </div>
+      <ul class="timeline-bullets">
+        <li>Led 5 end-to-end healthcare IT implementations for U.S.-based clients, full lifecycle from kickoff to post-go-live stabilization.</li>
+        <li>Managed 7+ client accounts; collaborated cross-functionally to reduce issue resolution time by 20%.</li>
+        <li>Conducted clinical and administrative workflow analysis, aligning system configurations with operational needs.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <div>
+          <div class="timeline-role">Executive – Customer Support</div>
+          <div class="timeline-company">MyLab Discovery Solutions — Pune</div>
+        </div>
+        <div class="timeline-period">May 2023 – Sep 2023</div>
+      </div>
+      <ul class="timeline-bullets">
+        <li>Achieved 95% first-contact resolution; reduced service turnaround by 30–40% via structured MIS reporting.</li>
+        <li>Implemented complaint escalation workflows, cutting response time by 40%; trained a team of 10.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <div>
+          <div class="timeline-role">Senior Implementation Executive</div>
+          <div class="timeline-company">CliniVantage Healthcare Technologies — Pune</div>
+        </div>
+        <div class="timeline-period">Jan 2021 – Mar 2023</div>
+      </div>
+      <ul class="timeline-bullets">
+        <li>Delivered 12+ HIS/HIMS implementations across hospitals and diagnostic centers including 200+ bed facilities.</li>
+        <li>Managed 20+ client accounts; achieved 95% client satisfaction and contributed to 15% reduction in support tickets.</li>
+        <li>Conducted OPD, IPD, and Lab workflow analysis; ensured UAT quality and compliance at go-live.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <div>
+          <div class="timeline-role">General Administrator</div>
+          <div class="timeline-company">Jeevan Jyoti Hospital — Pune</div>
+        </div>
+        <div class="timeline-period">Apr 2020 – Dec 2020</div>
+      </div>
+      <ul class="timeline-bullets">
+        <li>Managed operations of a 30-bed hospital during COVID-19, ensuring continuity of care and 100% documentation compliance.</li>
+        <li>Optimized patient flow and interdepartmental coordination across clinical and administrative teams.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <div>
+          <div class="timeline-role">Implementation & Support Executive</div>
+          <div class="timeline-company">CliniVantage Healthcare Technologies — Pune</div>
+        </div>
+        <div class="timeline-period">Mar 2019 – Dec 2019</div>
+      </div>
+      <ul class="timeline-bullets">
+        <li>Gathered requirements, supported HIMS implementations, conducted gap analysis, and delivered product demos and user training.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- CERTIFICATION & EDUCATION -->
+<section id="certification">
+  <div class="section-label">Credentials</div>
+  <h2>Certification & Education</h2>
+
+  <div class="cert-card reveal">
+    <div class="cert-icon">🎓</div>
+    <div>
+      <div class="cert-name">Business Analytics & Generative AI</div>
+      <div class="cert-org">BITS School of Management</div>
+      <div class="cert-year">Completed March 2026</div>
+    </div>
+    <div style="margin-left:auto;">
+      <span class="tag" style="color:var(--gold);background:rgba(230,184,74,0.08);border-color:rgba(230,184,74,0.2);">Certification</span>
+    </div>
+  </div>
+
+  <div class="cert-card reveal">
+    <div class="cert-icon">🏫</div>
+    <div>
+      <div class="cert-name">MBA – Hospital and Healthcare Management</div>
+      <div class="cert-org">Symbiosis Institute of Health Sciences, Pune</div>
+      <div class="cert-year">2017 – 2019</div>
+    </div>
+    <div style="margin-left:auto;">
+      <span class="tag neutral">MBA</span>
+    </div>
+  </div>
+
+  <div class="cert-card reveal">
+    <div class="cert-icon">🔬</div>
+    <div>
+      <div class="cert-name">BSc Biotechnology</div>
+      <div class="cert-org">Bhavan's College, Mumbai</div>
+      <div class="cert-year">2014 – 2017</div>
+    </div>
+    <div style="margin-left:auto;">
+      <span class="tag neutral">BSc</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="full-width-section">
+<section id="contact" style="max-width:800px;">
+  <div class="contact-strip reveal">
+    <div class="section-label" style="justify-content:center;">Open to opportunities</div>
+    <h2>Let's Connect</h2>
+    <p>Actively seeking remote Business Analyst / Healthcare IT roles.<br>Open to global opportunities in Healthcare Data, EHR, and Analytics.</p>
+    <div class="contact-links">
+      <a href="mailto:chanchal24das@gmail.com" class="contact-link">✉ chanchal24das@gmail.com</a>
+      <a href="tel:+918779031202" class="contact-link">📞 +91 87790 31202</a>
+      <a href="https://www.linkedin.com/in/chanchaldas96/" class="contact-link" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/chanchal24das-spec" class="contact-link" target="_blank">⌥ GitHub</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  © 2026 Chanchal Das · Business Analyst · <a href="https://www.linkedin.com/in/chanchaldas96/" target="_blank" style="color:var(--accent);text-decoration:none;">LinkedIn</a> · <a href="https://github.com/chanchal24das-spec" target="_blank" style="color:var(--accent);text-decoration:none;">GitHub</a>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
